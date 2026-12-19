@@ -80,13 +80,37 @@
   .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
   .btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;
     font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;
-    border:1px solid var(--line2);transition:transform .15s,background .2s,border-color .2s,color .2s}
+    border:1px solid var(--line2);position:relative;isolation:isolate;
+    transition:transform .15s,background .2s,border-color .2s,color .2s}
   .btn:active{transform:scale(.97)}
   .btn.primary{background:var(--red);border-color:var(--red);color:#fff}
   .btn.primary:hover{background:#c81f2e;border-color:#c81f2e}
   .btn.ghost{background:rgba(11,11,12,.6);color:var(--ink)}
   .btn.ghost:hover{border-color:var(--red);color:var(--red)}
   .btn svg{width:17px;height:17px;flex:none}
+
+  /* ---------- border beam (component-library effect, pure CSS) ---------- */
+  @property --beam-angle{syntax:"<angle>";initial-value:0deg;inherits:false}
+  .btn::before,.to-top::before{
+    content:"";position:absolute;inset:-1px;padding:2px;z-index:2;pointer-events:none;
+    background:conic-gradient(from var(--beam-angle),
+      transparent 0deg,transparent 272deg,
+      rgba(229,43,58,.12) 308deg,var(--red) 344deg,#fff 360deg);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;
+    mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    mask-composite:exclude;
+    animation:beam-spin 3.2s linear infinite;
+  }
+  /* on the solid red button the beam runs white so it stays visible */
+  .btn.primary::before{
+    background:conic-gradient(from var(--beam-angle),
+      transparent 0deg,transparent 272deg,
+      rgba(255,255,255,.14) 308deg,rgba(255,255,255,.8) 344deg,#fff 360deg);
+  }
+  .to-top{position:relative;isolation:isolate}
+  .to-top::before{animation-duration:4.6s}
+  @keyframes beam-spin{to{--beam-angle:360deg}}
 
   /* floating bubbles */
   .bubble{position:absolute;border:1px solid rgba(229,43,58,.28);pointer-events:none;animation:float 9s ease-in-out infinite}
@@ -230,7 +254,7 @@
 
       <h1>Ziko<span class="thin">Boss<span class="red">.</span></span></h1>
 
-      <div class="typing-row" aria-label="I build XCT tools, Telegram bots, game utilities and hosting systems">
+      <div class="typing-row" aria-label="I build XCT tools, Telegram bots, Unity and UGC content, game utilities and hosting systems">
         <span class="prompt">&gt;</span>
         <span><span id="typed"></span><span class="caret" aria-hidden="true"></span></span>
       </div>
@@ -302,7 +326,7 @@
     <section id="stack">
       <div class="sec-head reveal"><span class="idx">02</span><h2>Stack</h2></div>
       <p class="sec-sub reveal">What I build with, day to day — and where I ship it.
-        Websites, hosting and databases are home turf.</p>
+        Websites, hosting, databases and games are home turf.</p>
       <div class="chips reveal">
         <span class="chip"><i></i>HTML / CSS / JS</span>
         <span class="chip"><i></i>Python</span>
@@ -316,6 +340,9 @@
         <span class="chip"><i></i>Cloudflare</span>
         <span class="chip"><i></i>GitHub</span>
         <span class="chip"><i></i>Android</span>
+        <span class="chip"><i></i>Unity</span>
+        <span class="chip"><i></i>UGC</span>
+        <span class="chip"><i></i>Oracle Cloud</span>
       </div>
 
       <div class="hosting reveal">
@@ -324,7 +351,7 @@
           <p class="big">If it's a known host, <span>I've run something on it.</span></p>
           <p>Deploying, migrating and keeping sites alive is where I live:
              <b>free-tier first</b>, exact costs, no surprises — from a
-             <b>€0.80/month</b> box to full cloud. Picking the right host
+             <b>€0.80/month</b> box to full cloud — <b>Oracle Cloud</b> and <b>AWS</b> included. Picking the right host
              for the job is half the build.</p>
         </div>
         <div>
@@ -365,6 +392,24 @@
             <span class="provider"><i>✓</i>SQLAlchemy</span>
           </div>
           <p class="note">&gt; backups every 10 min · WAL mode · hash-stored codes · audit logs</p>
+        </div>
+      </div>
+
+      <div class="hosting reveal">
+        <div>
+          <h3>Game Dev — Unity &amp; UGC</h3>
+          <p class="big">Not just tools around games — <span>inside them too.</span></p>
+          <p>I have hands-on experience with <b>Unity</b> and with <b>UGC</b> —
+             user-generated content: building playable content and experiences
+             inside game worlds, not only the bots and servers around them.</p>
+        </div>
+        <div>
+          <div class="providers" aria-label="Game development experience">
+            <span class="provider"><i>✓</i>Unity</span>
+            <span class="provider"><i>✓</i>UGC</span>
+            <span class="provider"><i>✓</i>Game Content</span>
+          </div>
+          <p class="note">&gt; unity · ugc · playable content &amp; game experiences</p>
         </div>
       </div>
     </section>
@@ -408,6 +453,7 @@
     "I build XCT tools",
     "I build Telegram bots",
     "I build game utilities",
+    "I build with Unity & UGC",
     "I run hosting systems",
     "I ship it live"
   ];

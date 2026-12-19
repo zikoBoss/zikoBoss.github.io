@@ -146,6 +146,31 @@
   .chip i{width:6px;height:6px;background:var(--red);flex:none}
   .chip:hover{border-color:var(--red);transform:translateY(-2px)}
 
+  .hosting{margin-top:26px;border:1px solid var(--line);background:rgba(11,11,12,.72);
+    display:grid;grid-template-columns:1fr 1.15fr}
+  .hosting>div{padding:30px 28px}
+  .hosting>div+div{border-left:1px solid var(--line)}
+  .hosting h3{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--red);margin-bottom:14px}
+  .hosting .big{font-size:clamp(22px,5vw,30px);font-weight:900;line-height:1.15;
+    text-transform:uppercase;letter-spacing:-.01em}
+  .hosting .big span{color:var(--red)}
+  .hosting p{color:var(--muted);line-height:1.7;font-size:15px;margin-top:14px}
+  .hosting p b{color:var(--ink);font-weight:600}
+  .providers{display:flex;flex-wrap:wrap;gap:9px;align-content:flex-start}
+  .provider{border:1px solid var(--line2);padding:10px 14px;min-height:44px;
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:"IBM Plex Mono",monospace;font-size:12.5px;transition:border-color .2s,transform .15s}
+  .provider i{font-style:normal;color:var(--red);font-weight:600}
+  .provider:hover{border-color:var(--red);transform:translateY(-2px)}
+  .hosting .note{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--faint);
+    letter-spacing:.05em;line-height:1.7;margin-top:18px}
+  @media(max-width:700px){
+    .hosting{grid-template-columns:1fr}
+    .hosting>div+div{border-left:0;border-top:1px solid var(--line)}
+    .hosting>div{padding:24px 20px}
+  }
+
   .about{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);background:rgba(11,11,12,.72)}
   .about>div{padding:30px 28px}
   .about>div+div{border-left:1px solid var(--line)}
@@ -276,17 +301,71 @@
 
     <section id="stack">
       <div class="sec-head reveal"><span class="idx">02</span><h2>Stack</h2></div>
-      <p class="sec-sub reveal">What I build with, day to day.</p>
+      <p class="sec-sub reveal">What I build with, day to day — and where I ship it.
+        Websites, hosting and databases are home turf.</p>
       <div class="chips reveal">
         <span class="chip"><i></i>HTML / CSS / JS</span>
         <span class="chip"><i></i>Python</span>
         <span class="chip"><i></i>Telegram Bots</span>
         <span class="chip"><i></i>Mini Apps</span>
+        <span class="chip"><i></i>Websites</span>
+        <span class="chip"><i></i>Domains &amp; DNS</span>
+        <span class="chip"><i></i>Databases</span>
         <span class="chip"><i></i>VPS / Linux</span>
         <span class="chip"><i></i>Pterodactyl</span>
         <span class="chip"><i></i>Cloudflare</span>
         <span class="chip"><i></i>GitHub</span>
         <span class="chip"><i></i>Android</span>
+      </div>
+
+      <div class="hosting reveal">
+        <div>
+          <h3>Hosting — tried them all</h3>
+          <p class="big">If it's a known host, <span>I've run something on it.</span></p>
+          <p>Deploying, migrating and keeping sites alive is where I live:
+             <b>free-tier first</b>, exact costs, no surprises — from a
+             <b>€0.80/month</b> box to full cloud. Picking the right host
+             for the job is half the build.</p>
+        </div>
+        <div>
+          <div class="providers" aria-label="Hosting platforms I have used">
+            <span class="provider"><i>✓</i>Vercel</span>
+            <span class="provider"><i>✓</i>Render</span>
+            <span class="provider"><i>✓</i>Railway</span>
+            <span class="provider"><i>✓</i>AWS</span>
+            <span class="provider"><i>✓</i>Oracle Cloud</span>
+            <span class="provider"><i>✓</i>Azure</span>
+            <span class="provider"><i>✓</i>Scaleway</span>
+            <span class="provider"><i>✓</i>Sillydev</span>
+            <span class="provider"><i>✓</i>Solare</span>
+            <span class="provider"><i>✓</i>GitHub Pages</span>
+            <span class="provider"><i>✓</i>Cloudflare</span>
+            <span class="provider"><i>✓</i>Pterodactyl</span>
+          </div>
+          <p class="note">&gt; websites · bots · panels · APIs — deployed, tested live, kept running</p>
+        </div>
+      </div>
+
+      <div class="hosting reveal">
+        <div>
+          <h3>Databases — where the data lives</h3>
+          <p class="big">Bots, points and users — <span>stored right, backed up.</span></p>
+          <p>Every XCT system runs on a database I set up and keep alive:
+             <b>SQLite</b> in WAL mode for speed inside the bots,
+             <b>Turso (libSQL)</b> in the cloud backing it up <b>every 10 minutes</b>,
+             and <b>AWS DynamoDB</b> when the cloud calls. Points, codes and
+             accounts — hashed, audited, kept safe.</p>
+        </div>
+        <div>
+          <div class="providers" aria-label="Database services I have used">
+            <span class="provider"><i>✓</i>Turso</span>
+            <span class="provider"><i>✓</i>libSQL</span>
+            <span class="provider"><i>✓</i>SQLite</span>
+            <span class="provider"><i>✓</i>AWS DynamoDB</span>
+            <span class="provider"><i>✓</i>SQLAlchemy</span>
+          </div>
+          <p class="note">&gt; backups every 10 min · WAL mode · hash-stored codes · audit logs</p>
+        </div>
       </div>
     </section>
 
